@@ -8,24 +8,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{/* 版面：窄螢幕優先的單欄長頁；流程用直向步驟卡，關係圖用 SVG；每個論點旁掛來源膠囊 */
+:root{/* 版面：窄螢幕單欄；寬螢幕左右留適當邊距，各段改為左標題、右內容。流程用直向步驟卡，關係圖用 SVG；每個論點旁掛來源膠囊。中文斷行見頁尾 script */
 --bg:#F1F5F7;--surface:#FFFFFF;--ink:#12303A;--muted:#557079;--line:#D3DDE2;--accent:#0B7A82;--accent-soft:#DCEEF0;--warn:#9A5B00;--warn-soft:#FAEBCF;
 --display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1A1F;--surface:#15272E;--ink:#E3EEF1;--muted:#9DB4BC;--line:#2B424A;--accent:#4FC3CB;--accent-soft:#173A3F;--warn:#F0B455;--warn-soft:#3A2C12;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0D1A1F;--surface:#15272E;--ink:#E3EEF1;--muted:#9DB4BC;--line:#2B424A;--accent:#4FC3CB;--accent-soft:#173A3F;--warn:#F0B455;--warn-soft:#3A2C12;color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
-main{max-width:820px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:44px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:2000px;margin:0 auto;padding:32px clamp(16px,5vw,96px) 64px;display:flex;flex-direction:column;gap:clamp(44px,4vw,64px)}
 section{display:flex;flex-direction:column;gap:16px}
+.sec-head,.sec-body{display:flex;flex-direction:column;gap:16px;min-width:0}
+@media (min-width:1280px){
+  section.split{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,3fr);column-gap:clamp(40px,4vw,72px);align-items:start;padding-top:32px;border-top:1px solid var(--line)}
+  section.split>.sec-head{position:sticky;top:24px}
+}
 h1,h2{font-family:var(--display);font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
-h2{font-size:1.4rem}h3{font-size:1.02rem;font-weight:700;line-height:1.5;margin:0}
+h2{font-size:1.4rem}h3{font-size:1.02rem;font-weight:700;line-height:1.5;margin:0;text-wrap:balance}
 p{margin:0}a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .note{color:var(--muted);font-size:.875rem;line-height:1.65}
 .src{display:inline-block;font-size:.72rem;line-height:1.55;padding:0 .55em;margin-left:.3em;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:.1em}
 .src:hover{border-color:var(--accent)}
 figure{margin:0;display:flex;flex-direction:column;gap:10px}figcaption{color:var(--muted);font-size:.875rem;line-height:1.65}
+p,li,figcaption,small{text-wrap:pretty}
+x-nb{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -58,7 +65,7 @@ h1{font-size:1.75rem}
 </section>
 
 <style>
-.tri svg{width:100%;max-width:400px;height:auto;display:block;margin:0 auto;color:var(--ink)}
+.tri svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto;color:var(--ink)}
 .tri .nd{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
 .tri .ln{stroke:currentColor;stroke-width:1.5;fill:none}
 .tri .t1{font:700 14px var(--body);fill:currentColor}
@@ -66,10 +73,14 @@ h1{font-size:1.75rem}
 .tri .lb{font:500 12.5px var(--body);fill:var(--accent)}
 .two{display:grid;gap:12px}
 @media (min-width:640px){.two{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.ckm-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}.ckm-body .tri{justify-content:center}.ckm-body .two{grid-template-columns:1fr;grid-auto-rows:1fr}}
 </style>
-<section>
+<section class="split">
+  <div class="sec-head">
   <h2>先懂 CKM：三個器官系統，一條連鎖反應</h2>
   <p>心腎代謝症候群（Cardiovascular-Kidney-Metabolic，簡稱 CKM）不是一種新疾病，而是一個新的看法：肥胖與糖尿病、慢性腎臟病、心血管疾病彼此推波助瀾，應該放在一起評估，而不是分三科各看各的。這個概念由美國心臟協會在 2023 年提出。<a class="src" href="https://www.heart.org/en/news/2023/10/09/report-redefines-overlapping-risks-of-heart-and-kidney-diseases">來源11</a><a class="src" href="https://www.bnext.com.tw/article/92959/ckm-cardiovascular-kidney-metabolic-syndrome-guideline-2026">來源12</a></p>
+  </div>
+  <div class="sec-body ckm-body">
   <figure class="card tri">
     <svg viewBox="0 0 340 262" role="img" aria-label="代謝異常、腎臟病、心血管疾病三者互相影響的關係圖">
       <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -103,6 +114,7 @@ h1{font-size:1.75rem}
       <p>2019 年台灣糖尿病病友接受眼底檢查的比率只有 45.54%，原因是病友增加、醫師人力與檢查的方便性都不夠。<a class="src" href="https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no184/%E7%B3%96%E5%B0%BF%E7%97%85%E8%A6%96%E7%B6%B2%E8%86%9C%E7%97%85%E8%AE%8AAI%E8%BC%94%E5%8A%A9%E8%A8%BA%E6%96%B7%E8%BB%9F%E9%AB%94.pdf">來源15</a> 在診所拍照、由 AI 先看一輪，就是為了補這個缺口。</p>
     </div>
   </div>
+  </div>
 </section>
 
 <style>
@@ -122,8 +134,9 @@ h1{font-size:1.75rem}
 .legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--muted)}
 @media (min-width:640px){.nets{grid-template-columns:repeat(4,1fr)}}
 </style>
-<section>
-  <h2>計畫架構：從中央經費到和美的一家診所</h2>
+<section class="split">
+  <div class="sec-head"><h2>計畫架構：從中央經費到和美的一家診所</h2></div>
+  <div class="sec-body">
   <figure>
     <div class="arch">
       <div class="lvl">
@@ -151,6 +164,7 @@ h1{font-size:1.75rem}
     </div>
     <figcaption>圖 2｜經費與組織的三層關係。將近九成的參與者是基層診所，這張網的重心在社區，醫院是後援。</figcaption>
   </figure>
+  </div>
 </section>
 
 <style>
@@ -168,9 +182,12 @@ h1{font-size:1.75rem}
 .loop{display:flex;gap:10px;align-items:flex-start;border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:.9rem}
 .loop b{color:var(--accent);white-space:nowrap}
 </style>
-<section>
+<section class="split">
+  <div class="sec-head">
   <h2>照護流程：一位民眾在這張網裡會經過什麼</h2>
   <p>公開資料列出了工具與機制，沒有公布逐步的作業流程。下圖是把這些元素依合理順序排起來的示意，標了「推論」的地方表示官方沒有明講。</p>
+  </div>
+  <div class="sec-body">
   <figure>
     <ol class="flow">
       <li><span class="n">1</span><div class="b">
@@ -207,6 +224,7 @@ h1{font-size:1.75rem}
     <div class="loop"><b>↻ 回到 1</b><span>回顧後更新名單，進入下一輪。這個循環是依「定期回顧」字面所做的推論。</span></div>
     <figcaption>圖 3｜依公開資料排列的示意流程。3R 指建立名單、主動追蹤、定期回顧三個管理動作。縣府新聞稿寫「AI 視網膜判讀」，總統貼文寫「眼底影像」，指的是同一件事。</figcaption>
   </figure>
+  </div>
 </section>
 
 <style>
@@ -217,8 +235,9 @@ h1{font-size:1.75rem}
 .tl time{font-size:.82rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
 .tl li.f::before{border-style:dashed}
 </style>
-<section>
-  <h2>時間軸</h2>
+<section class="split">
+  <div class="sec-head"><h2>時間軸</h2></div>
+  <div class="sec-body">
   <ol class="tl">
     <li><time>2025 年 2 月</time><span>行政院核定健康台灣深耕計畫。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">來源1</a></span></li>
     <li><time>2025 年 8 月</time><span>衛福部核定後開始執行，其中由縣市醫師公會主導的計畫有 20 個。<a class="src" href="https://tw.news.yahoo.com/%E9%86%AB%E5%B8%AB%E5%85%AC%E6%9C%83%E6%B7%B1%E8%80%95%E7%A4%BE%E5%8D%80%E5%81%A5%E5%BA%B7%E7%85%A7%E9%A1%A7%E7%B6%B2%E7%B5%A1-%E8%90%BD%E5%AF%A6%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E7%9B%AE%E6%A8%99-100613795.html">來源7</a></span></li>
@@ -230,6 +249,7 @@ h1{font-size:1.75rem}
     <li class="k"><time>2026 年 12 月 9 日</time><span>總統在社群貼文說明計畫進度，以彰化作為精準醫療面向的例子，並預告週末舉辦論壇檢視成果。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">來源1</a><a class="src" href="https://www.threads.com/@william_chingte">來源26</a></span></li>
     <li class="f"><time>2027 至 2029 年</time><span>第二階段執行期。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E6%B7%B1%E8%80%95%E8%A8%88%E7%95%AB%E7%AC%AC2%E9%9A%8E%E6%AE%B5-%E9%99%B3%E5%BF%97%E9%B4%BB%E6%8C%87362%E6%A1%88%E9%81%8E%E9%97%9C%E5%B1%95%E7%8F%BE3%E5%A4%A7%E8%BA%8D%E9%80%B2-033456018.html">來源9</a></span></li>
   </ol>
+  </div>
 </section>
 
 <style>
@@ -241,8 +261,9 @@ h1{font-size:1.75rem}
 @media (min-width:640px){.vs{grid-template-columns:1fr 1fr}}
 .gap{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 </style>
-<section>
-  <h2>引用前要留意的數字出入</h2>
+<section class="split">
+  <div class="sec-head"><h2>引用前要留意的數字出入</h2></div>
+  <div class="sec-body">
   <div class="diff">
     <div class="card">
       <h3>認證診所的目標家數</h3>
@@ -274,6 +295,7 @@ h1{font-size:1.75rem}
     </ul>
     <p class="note">若要對外引用成果，建議直接向彰化縣醫師公會或衛生局索取執行報告。</p>
   </div>
+  </div>
 </section>
 
 <style>
@@ -288,10 +310,15 @@ h1{font-size:1.75rem}
 .stg .trk{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .stg .trk i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:3px}
 .stg .row.hot .trk i{background:var(--warn)}
+@media (min-width:900px){.ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ext>.card:first-child{grid-column:1/-1}}
+@media (min-width:1200px){.ext>.card:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto 1fr;column-gap:32px;row-gap:8px;align-items:start}.ext>.card:first-child>*{grid-column:1}.ext>.card:first-child>figure{grid-column:2;grid-row:1/span 3}}
 </style>
-<section>
+<section class="split">
+  <div class="sec-head">
   <h2>延伸參考</h2>
   <p>以下七個主題與彰化案例直接相關，可用來補足背景或評估後續發展。每項都附出處。</p>
+  </div>
+  <div class="sec-body">
   <div class="ext">
 
     <div class="card">
@@ -344,17 +371,22 @@ h1{font-size:1.75rem}
     </div>
 
   </div>
+  </div>
 </section>
 
 <style>
 .refs{margin:0;padding-left:1.9em;display:flex;flex-direction:column;gap:8px;font-size:.88rem;line-height:1.6;font-variant-numeric:tabular-nums}
-.refs a{word-break:break-word}
+.refs a{overflow-wrap:anywhere}
 .refs span{color:var(--muted)}
-.grp{font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-top:6px}
+.grp{font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.refgrp{display:flex;flex-direction:column;gap:8px}
+@media (min-width:900px){.refcols{display:block;columns:2;column-gap:48px}.refgrp{break-inside:avoid;padding-bottom:20px}}
 footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.82rem;line-height:1.65}
 </style>
-<section>
-  <h2>來源清單</h2>
+<section class="split">
+  <div class="sec-head"><h2>來源清單</h2></div>
+  <div class="sec-body refcols">
+  <div class="refgrp">
   <div class="grp">彰化案例與深耕計畫</div>
   <ol class="refs">
     <li><a href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">健康台灣5年489億　賴總統：明年邁入第2階段</a> <span>中央社，2026-12-09</span></li>
@@ -367,6 +399,8 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
     <li><a href="https://news.pchome.com.tw/healthcare/pronews/20261003/index-79103485555224353012.html">智慧醫療走入社區　秀傳展現21項健康深耕成果</a> <span>PChome 新聞，2026-10-03</span></li>
     <li><a href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E6%B7%B1%E8%80%95%E8%A8%88%E7%95%AB%E7%AC%AC2%E9%9A%8E%E6%AE%B5-%E9%99%B3%E5%BF%97%E9%B4%BB%E6%8C%87362%E6%A1%88%E9%81%8E%E9%97%9C%E5%B1%95%E7%8F%BE3%E5%A4%A7%E8%BA%8D%E9%80%B2-033456018.html">健康台灣深耕計畫第2階段　陳志鴻指362案過關展現3大躍進</a> <span>中央社，2026-11-13</span></li>
   </ol>
+  </div>
+  <div class="refgrp">
   <div class="grp">CKM 定義與研究</div>
   <ol class="refs" start="10">
     <li><a href="https://www.heart.org/-/media/Files/Health-Topics/CKM/CKM-Staging-Simplified-Chinese.pdf?sc_lang=en">CKM 症候群分期說明（簡體中文版）</a> <span>美國心臟協會</span></li>
@@ -374,6 +408,8 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
     <li><a href="https://www.bnext.com.tw/article/92959/ckm-cardiovascular-kidney-metabolic-syndrome-guideline-2026">心腎代謝症候群是什麼？最新國際指引揭秘</a> <span>數位時代，2026</span></li>
     <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12611481">CKM 分期與不良臨床結果風險：韓國健保資料庫世代研究</a> <span>PubMed Central</span></li>
   </ol>
+  </div>
+  <div class="refgrp">
   <div class="grp">AI 眼底判讀</div>
   <ol class="refs" start="14">
     <li><a href="https://epaper.ntuh.gov.tw/health/202103/special_3_1.html">宏碁攜手臺大醫院研發眼科AI輔助診斷軟體　取得食藥署許可證</a> <span>臺大醫院健康電子報，2021-03</span></li>
@@ -384,6 +420,8 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
     <li><a href="https://thno.org/v15p3223.htm">AI 視網膜影像預測全身疾病綜述</a> <span>Theranostics 2025; 15(8): 3223–3233</span></li>
     <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7343674/">Insights into Systemic Disease through Retinal Imaging-Based Oculomics</a> <span>PubMed Central</span></li>
   </ol>
+  </div>
+  <div class="refgrp">
   <div class="grp">全國政策與給付</div>
   <ol class="refs" start="21">
     <li><a href="https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/6bc8beff-6a2a-4542-bd0e-255ceeda76c8">三高防治888計畫</a> <span>行政院重要政策</span></li>
@@ -394,10 +432,89 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
     <li><a href="https://www.threads.com/@william_chingte">賴清德 Threads 帳號（深耕計畫貼文）</a> <span>2026-12</span></li>
     <li><a href="https://n.yam.com/Article/20260329546515">健康台灣深耕計畫　彰化CKM精準防治網揭牌</a> <span>焦點時報，2026-03-29</span></li>
   </ol>
+  </div>
+  </div>
 </section>
 
 <footer>本頁為公開資料整理，用於了解政策與計畫內容，不是醫療建議。部分來源為媒體或企業新聞稿，數字以各單位最新公告為準。</footer>
 
 </main>
+<script>
+/* 中文斷行：用瀏覽器內建的斷詞（Intl.Segmenter）在詞與詞之間加上換行點，搭配 body 的 word-break:keep-all，
+   句子只會在詞語之間、標點或空格處換行；數字與單位、日期、短英文名稱不拆開。
+   瀏覽器不支援斷詞時，只在標點與空格處換行。 */
+(function () {
+  var main = document.querySelector('main');
+  if (!main || !window.Intl || !Intl.Segmenter) return;
+  var seg = new Intl.Segmenter('zh-Hant', {granularity: 'word'});
+  var HAN = /[㐀-䶿一-鿿豈-﫿]/;
+  var WORD = /[㐀-䶿一-鿿豈-﫿A-Za-z0-9]/;
+  var NO_BREAK_BEFORE = /[的了著過們之等級性化型類者率度式網所局署院會期人]/;  // 助詞與詞尾不放在行首
+  var NO_BREAK_AFTER = /[第約近逾共每各該此這那與和及或並]/;   // 這些字不留在行尾
+  // 不拆開的片段：12 字內的「引號詞」、日期、年份區間、數字＋單位、短英文名稱
+  var KEEP = /「[^」]{1,12}」|\d{4}-\d{1,2}(?:-\d{1,2})?|\d{4}\s*[到至]\s*\d{4}\s*年|\d{4}\s*年(?:\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)?|\d{1,2}\s*月\s*\d{1,2}\s*日|(?:[第約近逾共每]\s*)?\d[\d,.]*\s*[%％]?\s*[㐀-鿿]|[A-Za-z][\w.]*(?:[ -][A-Za-z0-9][\w.]*)+/g;
+  var GLUE = /防治網|照護網|照顧網|視網膜|衛生局|衛生所|大家醫|和美鎮|庚新診所/g;  // 斷詞字典不認得的詞，不在詞中換行
+  var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+    acceptNode: function (n) {
+      return HAN.test(n.data) && !n.parentNode.closest('svg,style,script,.src,x-nb')
+        ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  var nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function (node) {
+    var t = node.data, keep = [], cuts = [], m;
+    KEEP.lastIndex = 0;
+    while ((m = KEEP.exec(t))) {
+      if (!(/^[A-Za-z]/.test(m[0]) && m[0].length > 24)) keep.push([m.index, m.index + m[0].length]);
+    }
+    var spans = keep.slice();
+    GLUE.lastIndex = 0;
+    while ((m = GLUE.exec(t))) spans.push([m.index, m.index + m[0].length]);
+    var inside = function (i) { return spans.some(function (k) { return i > k[0] && i < k[1]; }); };
+    var heading = node.parentNode.closest('h1,h2,h3');
+    var parts = Array.from(seg.segment(t));
+    for (var j = 1; j < parts.length; j++) {
+      var i = parts[j].index, a = t[i - 1], b = t[i];
+      if (!WORD.test(a) || !WORD.test(b) || !(HAN.test(a) || HAN.test(b))) continue;
+      if (NO_BREAK_BEFORE.test(b) || NO_BREAK_AFTER.test(a) || inside(i)) continue;
+      if (/\d/.test(a) !== /\d/.test(b)) continue;  // 中文和數字直接相連（如「來源10」）不拆
+      if (heading) {  // 標題裡 14 字以內的短句不拆，優先在標點處換行
+        var l = i, r = i;
+        while (l > 0 && WORD.test(t[l - 1])) l--;
+        while (r < t.length && WORD.test(t[r])) r++;
+        if (r - l <= 14) continue;
+      }
+      var p0 = parts[j - 1].segment;
+      if (p0.length === 1 && HAN.test(p0)) continue;  // 單字詞和後面的詞連在一起（形容詞、人名、地名常被斷成單字）
+      cuts.push(i);
+    }
+    if (!cuts.length && !keep.length) return;
+    var marks = cuts.map(function (i) { return [i, 0]; })
+      .concat(keep.map(function (k) { return [k[0], 1, k[1]]; }))
+      .sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; });
+    var frag = document.createDocumentFragment(), pos = 0;
+    marks.forEach(function (mk) {
+      if (mk[0] > pos) frag.appendChild(document.createTextNode(t.slice(pos, mk[0])));
+      if (mk[1] === 0) {
+        frag.appendChild(document.createElement('wbr'));
+        pos = Math.max(pos, mk[0]);
+      } else {
+        var nb = document.createElement('x-nb');
+        nb.textContent = t.slice(mk[0], mk[2]);
+        frag.appendChild(nb);
+        pos = mk[2];
+      }
+    });
+    if (pos < t.length) frag.appendChild(document.createTextNode(t.slice(pos)));
+    if (/flex|grid/.test(getComputedStyle(node.parentNode).display)) {
+      var wrap = document.createElement('x-lb');  // flex／grid 容器裡包成一個項目，避免版面被拆開
+      wrap.appendChild(frag);
+      frag = wrap;
+    }
+    node.parentNode.replaceChild(frag, node);
+  });
+})();
+</script>
 </body>
 </html>

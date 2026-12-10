@@ -19,12 +19,18 @@ index.html             彰化 CKM 精準防治網重點圖解（目前即首頁�
 .nojekyll              讓 GitHub Pages 直接發布 HTML，不經 Jekyll 轉換
 ```
 
-## 啟用 GitHub Pages（只需做一次）
+## 版面與斷行
 
-1. 進入 repo 的 **Settings**，左側欄「Code and automation」點 **Pages**。
-2. 「Build and deployment」的 **Source** 選 **Deploy from a branch**。
-3. **Branch** 選 `main`，資料夾選 `/ (root)`，按 **Save**。
-4. 等一到兩分鐘，Pages 設定頁上方會出現網站網址。
+- **版面**：手機為單欄。寬螢幕左右留適當邊距（最多 96px）；1280px 以上各段改為左標題、右內容，圖卡、延伸參考與來源清單改為多欄。
+- **中文斷行**：頁尾有一小段 script，用瀏覽器內建的斷詞（`Intl.Segmenter`）在詞與詞之間加上換行點，搭配 `body` 的 `word-break: keep-all`，句子只會在詞語之間、標點或空格處換行。
+  - 數字與單位（211 家）、日期、12 字內的「引號詞」、短英文名稱（VeriSee DR）不會拆開。
+  - 標題裡 14 字以內的短句不拆，優先在標點處換行。
+  - 斷詞字典不認得的專有名詞（例如和美鎮、庚新診所），加進 script 裡的 `GLUE` 清單。
+- **新頁面沿用**：複製 `index.html` 頁尾的 `<script>`，在 `body` 加上 `word-break:keep-all;overflow-wrap:anywhere`，並加上 `x-nb{white-space:nowrap}`。
+
+## GitHub Pages 設定
+
+已啟用：Settings → Pages → Source 選 **Deploy from a branch**，Branch 選 `main`、資料夾 `/ (root)`。推上 `main` 後約一兩分鐘網站就會更新。
 
 ## 之後新增第二份調研時
 
