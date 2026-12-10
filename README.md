@@ -1,21 +1,21 @@
-# 調研資料彙整
+# data-collection
 
-市場、政策與技術調研的公開資料整理，透過 GitHub Pages 發布成網頁。
+調研資料整理，透過 GitHub Pages 發布成網頁。
 
-網站首頁：<https://kent6682.github.io/data-collection/>（啟用 GitHub Pages 後生效）
+網站網址：<https://kent6682.github.io/data-collection/>
 
-## 頁面清單
+## 目前內容
+
+目前只有一份調研，網站首頁直接呈現這份頁面；累積到第二份時再改成首頁目錄（做法見下方）。
 
 | 頁面 | 網址 | 整理日期 |
 |---|---|---|
-| 彰化 CKM 精準防治網重點圖解 | <https://kent6682.github.io/data-collection/changhua-ckm/> | 2026-12-11 |
+| 彰化 CKM 精準防治網重點圖解 | <https://kent6682.github.io/data-collection/> | 2026-12-11 |
 
 ## 目錄結構
 
 ```
-index.html             首頁：列出所有頁面
-changhua-ckm/
-  index.html           彰化 CKM 精準防治網重點圖解
+index.html             彰化 CKM 精準防治網重點圖解（目前即首頁）
 .nojekyll              讓 GitHub Pages 直接發布 HTML，不經 Jekyll 轉換
 ```
 
@@ -26,9 +26,11 @@ changhua-ckm/
 3. **Branch** 選 `main`，資料夾選 `/ (root)`，按 **Save**。
 4. 等一到兩分鐘，Pages 設定頁上方會出現網站網址。
 
-## 新增頁面
+## 之後新增第二份調研時
 
-1. 建一個英文小寫的資料夾（例如 `topic-name/`），把頁面存成裡面的 `index.html`。
-2. 在根目錄 `index.html` 的頁面清單複製一個 `<li>` 區塊，改日期、分類、標題、摘要、關鍵字與連結，新的放最上面。
-3. 更新上方「頁面清單」表格。
-4. 推上 `main`，一兩分鐘後 `https://kent6682.github.io/data-collection/topic-name/` 就會生效。
+1. 把現在的首頁移進資料夾：`index.html` → `changhua-ckm/index.html`，彰化頁面的網址變成 `https://kent6682.github.io/data-collection/changhua-ckm/`。
+2. 首頁換成目錄頁。版型已經做好，保留在 commit `0c30967`，取回指令：`git show 0c30967:index.html > index.html`。
+3. 新調研建一個英文小寫資料夾（例如 `topic-name/`），頁面存成裡面的 `index.html`，再到首頁目錄複製一個 `<li>` 區塊、改成新頁面的資訊（新的放最上面）。
+4. 更新上方表格，推上 `main`。
+
+改完之後，原本的首頁網址會顯示目錄，彰化頁面在目錄裡點一下就能打開。
