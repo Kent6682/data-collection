@@ -3,448 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>彰化 CKM 精準防治網</title>
-<meta name="description" content="彰化縣心腎代謝症候群（CKM）精準防治網：211 家基層診所與 30 家醫院合作，以 AI 輔助判讀眼底影像、連續血糖監測與 3R 追蹤機制找出高風險民眾。">
+<title>調研資料彙整</title>
+<meta name="description" content="市場、政策與技術調研的公開資料整理，每頁皆附來源連結。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{/* 版面：窄螢幕單欄；寬螢幕左右留適當邊距，各段改為左標題、右內容。流程用直向步驟卡，關係圖用 SVG；每個論點旁掛來源膠囊。中文斷行見頁尾 script */
---bg:#F1F5F7;--surface:#FFFFFF;--ink:#12303A;--muted:#557079;--line:#D3DDE2;--accent:#0B7A82;--accent-soft:#DCEEF0;--warn:#9A5B00;--warn-soft:#FAEBCF;
---display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D1A1F;--surface:#15272E;--ink:#E3EEF1;--muted:#9DB4BC;--line:#2B424A;--accent:#4FC3CB;--accent-soft:#173A3F;--warn:#F0B455;--warn-soft:#3A2C12;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0D1A1F;--surface:#15272E;--ink:#E3EEF1;--muted:#9DB4BC;--line:#2B424A;--accent:#4FC3CB;--accent-soft:#173A3F;--warn:#F0B455;--warn-soft:#3A2C12;color-scheme:dark}
+/* 首頁目錄：寬螢幕左欄介紹（固定）、右欄頁面清單，窄螢幕改為上下排列。配色沿用各頁的色票。 */
+:root{
+  --bg:#F1F5F7;--surface:#FFFFFF;--ink:#12303A;--muted:#557079;--line:#D3DDE2;
+  --accent:#0B7A82;--accent-soft:#DCEEF0;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --pad-x:clamp(16px,4vw,64px);--pad-y:clamp(28px,4vw,56px)
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1A1F;--surface:#15272E;--ink:#E3EEF1;--muted:#9DB4BC;--line:#2B424A;--accent:#4FC3CB;--accent-soft:#173A3F;color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body);word-break:keep-all;overflow-wrap:anywhere}
-main{max-width:2000px;margin:0 auto;padding:32px clamp(16px,5vw,96px) 64px;display:flex;flex-direction:column;gap:clamp(44px,4vw,64px)}
-section{display:flex;flex-direction:column;gap:16px}
-.sec-head,.sec-body{display:flex;flex-direction:column;gap:16px;min-width:0}
-@media (min-width:1280px){
-  section.split{display:grid;grid-template-columns:minmax(320px,1fr) minmax(0,3fr);column-gap:clamp(40px,4vw,72px);align-items:start;padding-top:32px;border-top:1px solid var(--line)}
-  section.split>.sec-head{position:sticky;top:24px}
-}
-h1,h2{font-family:var(--display);font-weight:700;line-height:1.35;margin:0;text-wrap:balance}
-h2{font-size:1.4rem}h3{font-size:1.02rem;font-weight:700;line-height:1.5;margin:0;text-wrap:balance}
-p{margin:0}a{color:var(--accent)}a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.note{color:var(--muted);font-size:.875rem;line-height:1.65}
-.src{display:inline-block;font-size:.72rem;line-height:1.55;padding:0 .55em;margin-left:.3em;border:1px solid var(--line);border-radius:999px;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:.1em}
-.src:hover{border-color:var(--accent)}
-figure{margin:0;display:flex;flex-direction:column;gap:10px}figcaption{color:var(--muted);font-size:.875rem;line-height:1.65}
-p,li,figcaption,small{text-wrap:pretty}
+p{text-wrap:pretty}
 x-nb{white-space:nowrap}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3,p{margin:0}
+.wrap{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(28px,4vw,56px);padding:var(--pad-y) var(--pad-x)}
+.intro{display:flex;flex-direction:column;gap:12px}
+.kicker{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.3;text-wrap:balance}
+.lead{color:var(--muted);line-height:1.8}
+.list-head{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.list-head h2{font-size:.9rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.item{display:flex;flex-direction:column;gap:10px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.item:hover{border-color:var(--accent);box-shadow:0 2px 14px rgba(11,122,130,.10)}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.item time{font-size:.82rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cat{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.item h3{font-family:var(--display);font-size:1.25rem;line-height:1.45}
+.item p{font-size:.95rem;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:.75rem;line-height:1.7;padding:0 .65em;border-radius:4px;background:var(--accent-soft)}
+.go{display:none;color:var(--accent);font-size:1.3rem;line-height:1;transition:transform .15s}
+.item:hover .go{transform:translateX(4px)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.82rem;line-height:1.7}
+@media (min-width:640px){
+  .item{display:grid;grid-template-columns:7.5em minmax(0,1fr) 28px;gap:20px;align-items:start;padding:22px 24px}
+  .item time{padding-top:.25em}
+  .go{display:block;align-self:center;justify-self:end}
+}
+@media (min-width:1024px){
+  .wrap{grid-template-columns:minmax(280px,1fr) minmax(0,2.6fr);grid-template-rows:1fr auto;column-gap:clamp(40px,5vw,96px)}
+  .intro{position:sticky;top:var(--pad-y);align-self:start}
+  footer{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
+  <header class="intro">
+    <div class="kicker">DATA COLLECTION</div>
+    <h1>調研資料彙整</h1>
+    <p class="lead">市場、政策與技術調研的公開資料整理。每頁都附來源連結，數字以各單位最新公告為準。</p>
+  </header>
 
-<style>
-.top{gap:14px}
-.kicker{font-size:.8rem;letter-spacing:.08em;color:var(--accent);font-weight:700}
-h1{font-size:1.75rem}
-.lead{font-size:1.05rem}
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
-.tile{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:8px;padding:12px}
-.tile b{display:block;font-family:var(--display);font-size:1.6rem;line-height:1.2;font-variant-numeric:tabular-nums}
-.tile span{display:block;font-size:.82rem;color:var(--muted);line-height:1.5;margin-top:4px}
-.tile.w{border-top-color:var(--warn)}
-@media (min-width:640px){.tiles{grid-template-columns:repeat(4,1fr)}h1{font-size:2.1rem}}
-</style>
-<section class="top">
-  <div class="kicker">健康台灣深耕計畫・彰化縣</div>
-  <h1>彰化 CKM 精準防治網</h1>
-  <p class="lead">彰化縣把 211 家基層診所和 30 家醫院串成一張網，用 AI 協助判讀眼底影像、搭配連續血糖監測與主動追蹤，提早找出心臟、腎臟與代謝問題互相牽動的高風險民眾。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">來源1</a><a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a></p>
-  <p class="note">資料截至 2026 年 12 月 11 日，來源為公開報導與官方新聞稿，共 27 筆。</p>
-  <div class="tiles">
-    <div class="tile"><b>241 家</b><span>參與院所：211 家診所加 30 家醫院</span></div>
-    <div class="tile"><b>7.5 萬</b><span>五年健康照護服務目標人次</span></div>
-    <div class="tile w"><b>137／100</b><span>認證診所目標，縣府與媒體說法不同</span></div>
-    <div class="tile"><b>4 大網</b><span>CKM 是醫師公會四大照護網之一</span></div>
-  </div>
-</section>
-
-<style>
-.tri svg{width:100%;max-width:460px;height:auto;display:block;margin:0 auto;color:var(--ink)}
-.tri .nd{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
-.tri .ln{stroke:currentColor;stroke-width:1.5;fill:none}
-.tri .t1{font:700 14px var(--body);fill:currentColor}
-.tri .t2{font:400 12px var(--body);fill:currentColor}
-.tri .lb{font:500 12.5px var(--body);fill:var(--accent)}
-.two{display:grid;gap:12px}
-@media (min-width:640px){.two{grid-template-columns:1fr 1fr}}
-@media (min-width:900px){.ckm-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}.ckm-body .tri{justify-content:center}.ckm-body .two{grid-template-columns:1fr;grid-auto-rows:1fr}}
-</style>
-<section class="split">
-  <div class="sec-head">
-  <h2>心腎代謝症候群（CKM）</h2>
-  <p>心腎代謝症候群（Cardiovascular-Kidney-Metabolic，簡稱 CKM）指肥胖與糖尿病、慢性腎臟病、心血管疾病彼此加重，三者須一併評估。此概念由美國心臟協會於 2023 年提出。<a class="src" href="https://www.heart.org/en/news/2023/10/09/report-redefines-overlapping-risks-of-heart-and-kidney-diseases">來源11</a><a class="src" href="https://www.bnext.com.tw/article/92959/ckm-cardiovascular-kidney-metabolic-syndrome-guideline-2026">來源12</a></p>
-  </div>
-  <div class="sec-body ckm-body">
-  <figure class="card tri">
-    <svg viewBox="0 0 340 262" role="img" aria-label="代謝異常、腎臟病、心血管疾病三者互相影響的關係圖">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
-      <line class="ln" x1="140" y1="76" x2="86" y2="188" marker-end="url(#ah)"/>
-      <line class="ln" x1="200" y1="76" x2="254" y2="188" marker-end="url(#ah)"/>
-      <line class="ln" x1="139" y1="215" x2="201" y2="215" marker-start="url(#ah)" marker-end="url(#ah)"/>
-      <rect class="nd" x="110" y="24" width="120" height="50" rx="8"/>
-      <text class="t1" x="170" y="45" text-anchor="middle">代謝（M）</text>
-      <text class="t2" x="170" y="63" text-anchor="middle">肥胖・糖尿病・三高</text>
-      <rect class="nd" x="15" y="190" width="120" height="50" rx="8"/>
-      <text class="t1" x="75" y="211" text-anchor="middle">腎臟（K）</text>
-      <text class="t2" x="75" y="229" text-anchor="middle">慢性腎臟病</text>
-      <rect class="nd" x="205" y="190" width="120" height="50" rx="8"/>
-      <text class="t1" x="265" y="211" text-anchor="middle">心血管（C）</text>
-      <text class="t2" x="265" y="229" text-anchor="middle">心臟病・心衰竭</text>
-      <text class="lb" x="104" y="128" text-anchor="end">糖尿病拖累</text>
-      <text class="lb" x="98" y="144" text-anchor="end">腎功能</text>
-      <text class="lb" x="236" y="128">三高加重</text>
-      <text class="lb" x="242" y="144">心血管負擔</text>
-      <text class="lb" x="170" y="206" text-anchor="middle">互相拖累</text>
-    </svg>
-    <figcaption>圖 1｜CKM 網組長林榮威醫師指出，糖尿病之後常接著出現腎臟病，再來可能是心血管疾病與心臟衰竭。<a class="src" href="https://www.daai.tv/news/life/593921">來源5</a></figcaption>
-  </figure>
-  <div class="two">
-    <div class="card">
-      <h3>眼底可直接觀察微血管</h3>
-      <p>視網膜是人體唯一不必開刀、直接就能看到微血管的組織。<a class="src" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7343674/">來源20</a> 糖尿病會傷害這些微血管，病友的失明機率約為一般人的 25 倍，學會建議每年至少做一次眼底檢查。<a class="src" href="https://health.tvbs.com.tw/medical/325359">來源24</a></p>
-    </div>
-    <div class="card">
-      <h3>眼底檢查率偏低</h3>
-      <p>2019 年台灣糖尿病病友接受眼底檢查的比率只有 45.54%，原因是病友增加、醫師人力與檢查的方便性都不夠。<a class="src" href="https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no184/%E7%B3%96%E5%B0%BF%E7%97%85%E8%A6%96%E7%B6%B2%E8%86%9C%E7%97%85%E8%AE%8AAI%E8%BC%94%E5%8A%A9%E8%A8%BA%E6%96%B7%E8%BB%9F%E9%AB%94.pdf">來源15</a> 診所拍攝眼底影像後由 AI 先行判讀，用以補足這個缺口。</p>
-    </div>
-  </div>
-  </div>
-</section>
-
-<style>
-.arch{display:flex;flex-direction:column;align-items:stretch;gap:0}
-.lvl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
-.lvl small{color:var(--muted);font-size:.85rem;line-height:1.6}
-.lvl.hi{border-color:var(--accent);border-width:2px}
-.down{align-self:center;width:2px;height:22px;background:var(--line);position:relative}
-.down::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top-color:var(--line);border-bottom:0}
-.nets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:6px}
-.net{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.9rem;text-align:center}
-.net.on{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:700}
-.bar{display:flex;height:34px;border-radius:6px;overflow:hidden;margin-top:8px;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
-.bar i{font-style:normal;display:grid;place-items:center;white-space:nowrap}
-.bar .c{width:87.6%;background:var(--accent);color:var(--surface)}
-.bar .h{width:12.4%;background:var(--accent-soft);color:var(--ink);border:1px solid var(--accent);border-left:0;border-radius:0 6px 6px 0}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.82rem;color:var(--muted)}
-@media (min-width:640px){.nets{grid-template-columns:repeat(4,1fr)}}
-</style>
-<section class="split">
-  <div class="sec-head"><h2>計畫架構</h2></div>
-  <div class="sec-body">
-  <figure>
-    <div class="arch">
-      <div class="lvl">
-        <h3>健康台灣深耕計畫（中央）</h3>
-        <small>健保總額之外，五年額外投入 489 億元；第一階段 255 個計畫，由醫療院所與醫事團體提案、政府出資。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">來源1</a></small>
-      </div>
-      <div class="down"></div>
-      <div class="lvl">
-        <h3>彰化縣醫師公會 × 彰化縣衛生局</h3>
-        <small>口號是「健康台灣，彰化先行」，整合模式取名 Changhua AI-Care，醫師公會理事長為蔡梓鑫。<a class="src" href="https://udn.com/news/story/7266/9402423">來源6</a><a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a></small>
-        <div class="nets">
-          <div class="net">兒童健康</div>
-          <div class="net on">CKM 精準防治</div>
-          <div class="net">長照整合</div>
-          <div class="net">社區防疫</div>
-        </div>
-      </div>
-      <div class="down"></div>
-      <div class="lvl hi">
-        <h3>CKM 精準防治網：241 家院所</h3>
-        <div class="bar" role="img" aria-label="211 家基層診所約占 88%，30 家醫院約占 12%"><i class="c">基層診所 211</i><i class="h">30</i></div>
-        <div class="legend"><span>深色：基層診所 211 家（約 88%）</span><span>淺色：醫院 30 家（約 12%）</span></div>
-        <small>組長是和美鎮庚新診所院長林榮威，在地服務近 30 年，2006 年起就與衛生所合作社區篩檢與慢性病防治。<a class="src" href="https://udn.com/news/story/7325/9410037">來源4</a></small>
-      </div>
-    </div>
-    <figcaption>圖 2｜經費與組織的三層關係。參與院所近九成為基層診所，醫院為後援。</figcaption>
-  </figure>
-  </div>
-</section>
-
-<style>
-.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.flow li{position:relative;display:grid;grid-template-columns:40px 1fr;gap:12px;padding-bottom:24px}
-.flow li::before{content:"";position:absolute;left:19px;top:42px;bottom:4px;width:2px;background:var(--line)}
-.flow li::after{content:"";position:absolute;left:14px;bottom:0;border:6px solid transparent;border-top-color:var(--line);border-bottom:0}
-.flow li:last-child{padding-bottom:0}.flow li:last-child::before,.flow li:last-child::after{display:none}
-.flow .n{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--surface);display:grid;place-items:center;font-weight:700;font-variant-numeric:tabular-nums}
-.flow .b{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:.75rem;line-height:1.6;padding:0 .6em;border-radius:4px;background:var(--accent-soft);color:var(--ink)}
-.tag.r{background:var(--accent);color:var(--surface);font-weight:700}
-.tag.q{background:var(--warn-soft);color:var(--warn);font-weight:700}
-.loop{display:flex;gap:10px;align-items:flex-start;border:1px dashed var(--accent);border-radius:10px;padding:10px 14px;font-size:.9rem}
-.loop b{color:var(--accent);white-space:nowrap}
-</style>
-<section class="split">
-  <div class="sec-head">
-  <h2>照護流程</h2>
-  <p>官方未公布逐步作業流程，以下依公開資料列出的工具與機制排序；標示「推論」者為官方未明示的部分。</p>
-  </div>
-  <div class="sec-body">
-  <figure>
-    <ol class="flow">
-      <li><span class="n">1</span><div class="b">
-        <h3>建立名單</h3>
-        <p>大數據健康管理平台加上健康地圖分析，找出有心腎代謝風險的民眾，列成追蹤名單。<a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a></p>
-        <div class="tags"><span class="tag r">3R 之一</span><span class="tag">健康管理平台</span><span class="tag">健康地圖</span></div>
-      </div></li>
-      <li><span class="n">2</span><div class="b">
-        <h3>在診所做檢查</h3>
-        <p>拍眼底影像，交給 AI 協助判讀，篩出視網膜異常；病友配戴連續血糖監測（CGM），看見自己一整天的血糖起伏。<a class="src" href="https://www.chinatimes.com/realtimenews/20261209004667-260407">來源2</a></p>
-        <div class="tags"><span class="tag">AI 眼底判讀</span><span class="tag">CGM</span></div>
-      </div></li>
-      <li><span class="n">3</span><div class="b">
-        <h3>醫師判斷與轉診</h3>
-        <p>診所與 30 家醫院合作，另有專科支援偏鄉篩檢。<a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a> 台灣已核准的同類 AI 醫材定位都是輔助，要不要轉診由醫師決定。<a class="src" href="https://appi.news/articles/ai-diabetic-retinopathy-screening-taiwan/">來源18</a></p>
-        <div class="tags"><span class="tag q">推論：轉診條件與分工未公開</span></div>
-      </div></li>
-      <li><span class="n">4</span><div class="b">
-        <h3>生活介入與衛教</h3>
-        <p>開立運動與營養處方，並用 CGM 數據做衛教，幫助病友了解自己的血糖變化。<a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a></p>
-        <div class="tags"><span class="tag">運動營養處方</span><span class="tag">CGM 智慧衛教</span></div>
-      </div></li>
-      <li><span class="n">5</span><div class="b">
-        <h3>主動追蹤</h3>
-        <p>對有相關風險的民眾主動追蹤，總統貼文特別提及此做法。<a class="src" href="https://www.chinatimes.com/realtimenews/20261209004667-260407">來源2</a></p>
-        <div class="tags"><span class="tag r">3R 之二</span></div>
-      </div></li>
-      <li><span class="n">6</span><div class="b">
-        <h3>定期回顧</h3>
-        <p>定期檢視追蹤情形；回顧的頻率與內容未公開。<a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a></p>
-        <div class="tags"><span class="tag r">3R 之三</span></div>
-      </div></li>
+  <main>
+    <div class="list-head"><h2>頁面清單</h2></div>
+    <ol class="list">
+      <!-- 新增頁面：複製下面整個 <li> 區塊，改日期、分類、標題、摘要、關鍵字與連結；新的放最上面 -->
+      <li>
+        <a class="item" href="changhua-ckm/">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <div class="body">
+            <span class="cat">健康政策・醫療 AI</span>
+            <h3>彰化 CKM 精準防治網</h3>
+            <p>彰化縣 211 家基層診所與 30 家醫院串成防治網，以 AI 輔助判讀眼底影像，搭配連續血糖監測與 3R 主動追蹤，提早找出心腎代謝高風險民眾。</p>
+            <div class="chips"><span>健康台灣深耕計畫</span><span>AI 眼底判讀</span><span>連續血糖監測</span><span>基層醫療</span></div>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
     </ol>
-    <div class="loop"><b>↻ 回到 1</b><span>回顧後更新名單，進入下一輪（推論）。</span></div>
-    <figcaption>圖 3｜3R 指建立名單、主動追蹤、定期回顧三個管理動作。縣府新聞稿的「AI 視網膜判讀」與總統貼文的「眼底影像」指同一項檢查。</figcaption>
-  </figure>
-  </div>
-</section>
+  </main>
 
-<style>
-.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:14px}
-.tl li{position:relative;display:flex;flex-direction:column;gap:2px}
-.tl li::before{content:"";position:absolute;left:-25px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
-.tl li.k::before{background:var(--accent)}
-.tl time{font-size:.82rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
-.tl li.f::before{border-style:dashed}
-</style>
-<section class="split">
-  <div class="sec-head"><h2>時間軸</h2></div>
-  <div class="sec-body">
-  <ol class="tl">
-    <li><time>2025 年 2 月</time><span>行政院核定健康台灣深耕計畫。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">來源1</a></span></li>
-    <li><time>2025 年 8 月</time><span>衛福部核定後開始執行，其中由縣市醫師公會主導的計畫有 20 個。<a class="src" href="https://tw.news.yahoo.com/%E9%86%AB%E5%B8%AB%E5%85%AC%E6%9C%83%E6%B7%B1%E8%80%95%E7%A4%BE%E5%8D%80%E5%81%A5%E5%BA%B7%E7%85%A7%E9%A1%A7%E7%B6%B2%E7%B5%A1-%E8%90%BD%E5%AF%A6%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E7%9B%AE%E6%A8%99-100613795.html">來源7</a></span></li>
-    <li><time>2026 年 3 月 25 日</time><span>彰化宣布「健康台灣，彰化先行」，長照整合照護網的認證診所先揭牌。<a class="src" href="https://udn.com/news/story/7266/9402423">來源6</a></span></li>
-    <li class="k"><time>2026 年 3 月 29 日</time><span>CKM 精準防治網在和美鎮庚新診所揭牌，Changhua AI-Care 模式啟動。<a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a><a class="src" href="https://udn.com/news/story/7325/9410037">來源4</a></span></li>
-    <li><time>2026 年 4 月 22 日</time><span>醫師公會全聯會標竿分享會，彰化報告約兩百家診所已參與認證。<a class="src" href="https://tw.news.yahoo.com/%E9%86%AB%E5%B8%AB%E5%85%AC%E6%9C%83%E6%B7%B1%E8%80%95%E7%A4%BE%E5%8D%80%E5%81%A5%E5%BA%B7%E7%85%A7%E9%A1%A7%E7%B6%B2%E7%B5%A1-%E8%90%BD%E5%AF%A6%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E7%9B%AE%E6%A8%99-100613795.html">來源7</a></span></li>
-    <li><time>2026 年 10 月初</time><span>秀傳體系成果發表會上，蔡梓鑫分享基層診所結合健康資料與 AI 做人口健康管理的經驗。<a class="src" href="https://news.pchome.com.tw/healthcare/pronews/20261003/index-79103485555224353012.html">來源8</a></span></li>
-    <li><time>2026 年 11 月 12 日</time><span>第二階段審查結果公告：445 件申請、362 件通過。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E6%B7%B1%E8%80%95%E8%A8%88%E7%95%AB%E7%AC%AC2%E9%9A%8E%E6%AE%B5-%E9%99%B3%E5%BF%97%E9%B4%BB%E6%8C%87362%E6%A1%88%E9%81%8E%E9%97%9C%E5%B1%95%E7%8F%BE3%E5%A4%A7%E8%BA%8D%E9%80%B2-033456018.html">來源9</a></span></li>
-    <li class="k"><time>2026 年 12 月 9 日</time><span>總統在社群貼文說明計畫進度，以彰化作為精準醫療面向的例子，並預告週末舉辦論壇檢視成果。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">來源1</a><a class="src" href="https://www.threads.com/@william_chingte">來源26</a></span></li>
-    <li class="f"><time>2027 至 2029 年</time><span>第二階段執行期。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E6%B7%B1%E8%80%95%E8%A8%88%E7%95%AB%E7%AC%AC2%E9%9A%8E%E6%AE%B5-%E9%99%B3%E5%BF%97%E9%B4%BB%E6%8C%87362%E6%A1%88%E9%81%8E%E9%97%9C%E5%B1%95%E7%8F%BE3%E5%A4%A7%E8%BA%8D%E9%80%B2-033456018.html">來源9</a></span></li>
-  </ol>
-  </div>
-</section>
-
-<style>
-.diff{display:flex;flex-direction:column;gap:10px}
-.diff .card{border-left:4px solid var(--warn)}
-.vs{display:grid;gap:8px}
-.vs div{background:var(--warn-soft);border-radius:6px;padding:8px 10px;font-size:.92rem}
-.vs b{color:var(--warn)}
-@media (min-width:640px){.vs{grid-template-columns:1fr 1fr}}
-.gap{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
-</style>
-<section class="split">
-  <div class="sec-head"><h2>各來源數字差異</h2></div>
-  <div class="sec-body">
-  <div class="diff">
-    <div class="card">
-      <h3>認證診所的目標家數</h3>
-      <div class="vs">
-        <div><b>137 家</b>：縣府新聞稿。<a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a></div>
-        <div><b>100 家</b>：多家媒體引述衛生局長葉彥伯。<a class="src" href="https://udn.com/news/story/7325/9410037">來源4</a></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>241 家的組成</h3>
-      <div class="vs">
-        <div><b>211 診所＋30 醫院</b>：縣府新聞稿，也是總統引用的版本。<a class="src" href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">來源3</a></div>
-        <div><b>含衛生局、醫院及診所</b>：部分媒體的寫法。<a class="src" href="https://n.yam.com/Article/20260329546515">來源27</a></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>240 家與 241 家</h3>
-      <p>3 月 25 日衛生局公布的 240 家為整個深耕計畫的參與院所：醫院 27 家、診所 186 家、衛生所 27 家。CKM 網的 241 家為另一口徑，兩者不同。<a class="src" href="https://udn.com/news/story/7266/9402423">來源6</a></p>
-    </div>
-  </div>
-  <div class="card">
-    <h3>未公開的資訊</h3>
-    <ul class="gap">
-      <li>AI 眼底判讀系統的廠牌、型號與醫材許可證字號</li>
-      <li>敏感度、特異度等準確度數據</li>
-      <li>已拍攝或判讀的人數、異常比率、轉診人數</li>
-      <li>彰化這項計畫獲核定的經費金額</li>
-      <li>CGM 的適用對象與費用由誰負擔</li>
-    </ul>
-    <p class="note">執行成果需向彰化縣醫師公會或衛生局索取執行報告。</p>
-  </div>
-  </div>
-</section>
-
-<style>
-.ext{display:flex;flex-direction:column;gap:12px}
-.ext .card h3{display:flex;gap:8px;align-items:baseline}
-.ext .card h3 em{font-style:normal;font-size:.75rem;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 .45em;white-space:nowrap;font-family:var(--body)}
-.stg{display:flex;flex-direction:column;gap:10px;margin-top:4px}
-.stg .row{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start}
-.stg .s{height:44px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:.9rem;border:2px solid var(--accent);color:var(--accent);font-variant-numeric:tabular-nums}
-.stg .row.hot .s{border-color:var(--warn);color:var(--warn)}
-.stg .d{font-size:.9rem;line-height:1.6}
-.stg .trk{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.stg .trk i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:3px}
-.stg .row.hot .trk i{background:var(--warn)}
-@media (min-width:900px){.ext{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ext>.card:first-child{grid-column:1/-1}}
-@media (min-width:1200px){.ext>.card:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto 1fr;column-gap:32px;row-gap:8px;align-items:start}.ext>.card:first-child>*{grid-column:1}.ext>.card:first-child>figure{grid-column:2;grid-row:1/span 3}}
-</style>
-<section class="split">
-  <div class="sec-head">
-  <h2>延伸參考</h2>
-  </div>
-  <div class="sec-body">
-  <div class="ext">
-
-    <div class="card">
-      <h3><em>國際定義</em>CKM 分成 0 到 4 期</h3>
-      <p>美國心臟協會把 CKM 分成五個階段，越早介入越有機會停住甚至逆轉。<a class="src" href="https://www.heart.org/-/media/Files/Health-Topics/CKM/CKM-Staging-Simplified-Chinese.pdf?sc_lang=en">來源10</a> 韓國健保資料庫約 150 萬人的追蹤研究顯示，近六成成人落在第 2 期；死亡與心血管事件的發生率從第 0 期每千人年 2.07 件，升到第 4 期 40.70 件，相差約 20 倍。<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12611481">來源13</a></p>
-      <figure>
-        <div class="stg">
-          <div class="row"><div class="s">0 期</div><div class="d">沒有風險因子，重點是維持健康。<div class="trk"><i style="width:17.4%"></i>17.4%</div></div></div>
-          <div class="row"><div class="s">1 期</div><div class="d">體重過重或肥胖、胰島素阻抗、糖尿病前期。<div class="trk"><i style="width:15.7%"></i>15.7%</div></div></div>
-          <div class="row"><div class="s">2 期</div><div class="d">出現高血壓、高三酸甘油酯、第 2 型糖尿病、代謝症候群或慢性腎臟病任一項。<div class="trk"><i style="width:57.6%"></i>57.6%</div></div></div>
-          <div class="row hot"><div class="s">3 期</div><div class="d">檢查發現心、腎、血管已有早期損傷或風險偏高，可能還沒有症狀。<div class="trk"><i style="width:6.3%"></i>6.3%</div></div></div>
-          <div class="row hot"><div class="s">4 期</div><div class="d">已確診心血管疾病，可能合併腎衰竭。<div class="trk"><i style="width:3.1%"></i>3.1%</div></div></div>
-        </div>
-        <figcaption>圖 4｜各期狀況與韓國世代研究中各期人數占比。社區早期篩檢主要對應第 1 到 3 期（推論）。分期說明出自來源10，占比出自來源13。</figcaption>
-      </figure>
-      <p class="note">2026 年 6 月，美國心臟、心臟病、糖尿病與腎臟四個學會聯合發布 CKM 臨床指引，建議所有成人例行評估腎功能。<a class="src" href="https://www.bnext.com.tw/article/92959/ckm-cardiovascular-kidney-metabolic-syndrome-guideline-2026">來源12</a></p>
-    </div>
-
-    <div class="card">
-      <h3><em>醫材現況</em>台灣已有取得許可的 AI 眼底判讀軟體</h3>
-      <p>臺大醫院與宏碁合作開發的糖尿病視網膜病變 AI 輔助診斷軟體，在臺大的臨床試驗準確度達 95% 以上，取得食藥署第二級醫療器材許可。<a class="src" href="https://epaper.ntuh.gov.tw/health/202103/special_3_1.html">來源14</a> 宏碁智醫稱其產品 VeriSee DR 於 2020 年 9 月取證，已導入超過 160 家院所。<a class="src" href="https://www.cpmda.org.tw/news_show_n1.php?news_id=12821">來源16</a> 工研院另有一套兼具輔助診斷與病徵偵測的技術，已技轉業者並取證。<a class="src" href="https://ictjournal.itri.org.tw/xcdoc/cont?xsmsid=0M236556470056558161&sid=0O359582385323326553">來源17</a></p>
-      <p class="note">彰化使用的系統未公開。</p>
-    </div>
-
-    <div class="card">
-      <h3><em>制度缺口</em>AI 判讀取得許可，但無健保給付</h3>
-      <p>產業評論指出，醫材上市由食藥署審查、給付由健保署決定，兩者分開；沒有給付，基層診所缺少採購誘因。<a class="src" href="https://appi.news/articles/ai-diabetic-retinopathy-screening-taiwan/">來源18</a> 深耕計畫經費在健保總額之外。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">來源1</a> 計畫結束後的付費來源未公開。</p>
-      <p class="note">據同一篇評論，健保署 2026 年 3 月起與 Google 合作 AI-on-DM 計畫，內容為糖尿病風險評估與衛教，不含眼底影像判讀。</p>
-    </div>
-
-    <div class="card">
-      <h3><em>CGM</em>健保給付對象有限</h3>
-      <p>依聯合報報導，健保給付連續血糖監測的適用對象是第 1 型糖尿病、懷孕的第 2 型糖尿病，以及需要打胰島素的妊娠糖尿病。<a class="src" href="https://udn.com/news/story/7266/9411032">來源23</a> 一般第 2 型糖尿病病友不在給付範圍。彰化計畫中 CGM 的適用對象與費用來源未公開。</p>
-    </div>
-
-    <div class="card">
-      <h3><em>全國政策</em>三高防治 888 計畫</h3>
-      <p>三高相關慢性病每年造成約 6.2 萬人死亡，約占總死亡三成。888 指八成病友加入照護網、其中八成接受生活習慣諮商、八成達到控制，目標為 2030 年將相關標準化死亡率降低三分之一。<a class="src" href="https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/6bc8beff-6a2a-4542-bd0e-255ceeda76c8">來源21</a> 相關的全國方案還有基層診所執行的代謝症候群防治計畫，<a class="src" href="https://www.mohw.gov.tw/cp-6562-75239-1.html">來源22</a> 以及整合家醫、糖尿病與腎臟病照護的大家醫計畫。<a class="src" href="https://health.udn.com/health/story/5999/9588839">來源25</a> 彰化的 3R 同樣是找出病人、納入追蹤、檢視控制成果。</p>
-    </div>
-
-    <div class="card">
-      <h3><em>研究前沿</em>以眼底影像推估全身疾病風險</h3>
-      <p>Oculomics 以 AI 分析視網膜影像，推估全身疾病風險。2025 年的綜述指出，此類分析在心血管疾病、慢性腎臟病與代謝疾病上皆顯示潛力。<a class="src" href="https://thno.org/v15p3223.htm">來源19</a></p>
-      <p class="note">彰化目前公開的用途為篩檢視網膜異常，不含以眼底預測心腎風險。</p>
-    </div>
-
-    <div class="card">
-      <h3><em>後續</em>第二階段通過率提高到 81%</h3>
-      <p>2027 到 2029 年的第二階段共收到 445 件申請，通過 362 件；第一階段通過 255 件，通過率 66%。評審團指出，醫師公會全聯會帶領各縣市公會的合作機制更完備。<a class="src" href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E6%B7%B1%E8%80%95%E8%A8%88%E7%95%AB%E7%AC%AC2%E9%9A%8E%E6%AE%B5-%E9%99%B3%E5%BF%97%E9%B4%BB%E6%8C%87362%E6%A1%88%E9%81%8E%E9%97%9C%E5%B1%95%E7%8F%BE3%E5%A4%A7%E8%BA%8D%E9%80%B2-033456018.html">來源9</a></p>
-    </div>
-
-  </div>
-  </div>
-</section>
-
-<style>
-.refs{margin:0;padding-left:1.9em;display:flex;flex-direction:column;gap:8px;font-size:.88rem;line-height:1.6;font-variant-numeric:tabular-nums}
-.refs a{overflow-wrap:anywhere}
-.refs span{color:var(--muted)}
-.grp{font-size:.82rem;font-weight:700;color:var(--accent);letter-spacing:.04em}
-.refgrp{display:flex;flex-direction:column;gap:8px}
-@media (min-width:900px){.refcols{display:block;columns:2;column-gap:48px}.refgrp{break-inside:avoid;padding-bottom:20px}}
-footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.82rem;line-height:1.65}
-</style>
-<section class="split">
-  <div class="sec-head"><h2>來源清單</h2></div>
-  <div class="sec-body refcols">
-  <div class="refgrp">
-  <div class="grp">彰化案例與深耕計畫</div>
-  <ol class="refs">
-    <li><a href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A35%E5%B9%B4489%E5%84%84-%E8%B3%B4%E7%B8%BD%E7%B5%B1-%E6%98%8E%E5%B9%B4%E9%82%81%E5%85%A5%E7%AC%AC2%E9%9A%8E%E6%AE%B5-142810942.html">健康台灣5年489億　賴總統：明年邁入第2階段</a> <span>中央社，2026-12-09</span></li>
-    <li><a href="https://www.chinatimes.com/realtimenews/20261209004667-260407">健康台灣深耕計畫5年489億　賴清德：繼續推動至2029年</a> <span>中時新聞網，2026-12-09</span></li>
-    <li><a href="https://www.chcg.gov.tw/ch2/newsdetail.aspx?bull_id=428120">AI結合基層醫療　彰化推CKM防治打造精準健康新模式</a> <span>彰化縣政府新聞稿，2026-03-31</span></li>
-    <li><a href="https://udn.com/news/story/7325/9410037">5年拚7.5萬人次　彰化AI導入基層醫療建構智慧照護網</a> <span>聯合報，2026-03-29</span></li>
-    <li><a href="https://www.daai.tv/news/life/593921">基層診所串聯　防治心腎代謝症候群</a> <span>大愛電視，2026-04</span></li>
-    <li><a href="https://udn.com/news/story/7266/9402423">彰化先行！健康台灣深耕計畫啟動　整合基層診所加入長照網</a> <span>聯合報，2026-03-25</span></li>
-    <li><a href="https://tw.news.yahoo.com/%E9%86%AB%E5%B8%AB%E5%85%AC%E6%9C%83%E6%B7%B1%E8%80%95%E7%A4%BE%E5%8D%80%E5%81%A5%E5%BA%B7%E7%85%A7%E9%A1%A7%E7%B6%B2%E7%B5%A1-%E8%90%BD%E5%AF%A6%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E7%9B%AE%E6%A8%99-100613795.html">醫師公會深耕社區健康照顧網絡　落實健康台灣目標</a> <span>Yahoo 新聞，2026-04</span></li>
-    <li><a href="https://news.pchome.com.tw/healthcare/pronews/20261003/index-79103485555224353012.html">智慧醫療走入社區　秀傳展現21項健康深耕成果</a> <span>PChome 新聞，2026-10-03</span></li>
-    <li><a href="https://tw.news.yahoo.com/%E5%81%A5%E5%BA%B7%E5%8F%B0%E7%81%A3%E6%B7%B1%E8%80%95%E8%A8%88%E7%95%AB%E7%AC%AC2%E9%9A%8E%E6%AE%B5-%E9%99%B3%E5%BF%97%E9%B4%BB%E6%8C%87362%E6%A1%88%E9%81%8E%E9%97%9C%E5%B1%95%E7%8F%BE3%E5%A4%A7%E8%BA%8D%E9%80%B2-033456018.html">健康台灣深耕計畫第2階段　陳志鴻指362案過關展現3大躍進</a> <span>中央社，2026-11-13</span></li>
-  </ol>
-  </div>
-  <div class="refgrp">
-  <div class="grp">CKM 定義與研究</div>
-  <ol class="refs" start="10">
-    <li><a href="https://www.heart.org/-/media/Files/Health-Topics/CKM/CKM-Staging-Simplified-Chinese.pdf?sc_lang=en">CKM 症候群分期說明（簡體中文版）</a> <span>美國心臟協會</span></li>
-    <li><a href="https://www.heart.org/en/news/2023/10/09/report-redefines-overlapping-risks-of-heart-and-kidney-diseases">Report redefines overlapping risks of heart and kidney diseases</a> <span>美國心臟協會，2023-10-09</span></li>
-    <li><a href="https://www.bnext.com.tw/article/92959/ckm-cardiovascular-kidney-metabolic-syndrome-guideline-2026">心腎代謝症候群是什麼？最新國際指引揭秘</a> <span>數位時代，2026</span></li>
-    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12611481">CKM 分期與不良臨床結果風險：韓國健保資料庫世代研究</a> <span>PubMed Central</span></li>
-  </ol>
-  </div>
-  <div class="refgrp">
-  <div class="grp">AI 眼底判讀</div>
-  <ol class="refs" start="14">
-    <li><a href="https://epaper.ntuh.gov.tw/health/202103/special_3_1.html">宏碁攜手臺大醫院研發眼科AI輔助診斷軟體　取得食藥署許可證</a> <span>臺大醫院健康電子報，2021-03</span></li>
-    <li><a href="https://health.ntuh.gov.tw/health/NTUH_e_Net/NTUH_e_Net_no184/%E7%B3%96%E5%B0%BF%E7%97%85%E8%A6%96%E7%B6%B2%E8%86%9C%E7%97%85%E8%AE%8AAI%E8%BC%94%E5%8A%A9%E8%A8%BA%E6%96%B7%E8%BB%9F%E9%AB%94.pdf">糖尿病視網膜病變AI輔助診斷軟體（含 2019 年眼底檢查率）</a> <span>臺大醫網第 184 期</span></li>
-    <li><a href="https://www.cpmda.org.tw/news_show_n1.php?news_id=12821">宏碁智醫攜手永信藥品擴大推廣AI醫材VeriSee DR</a> <span>製藥發展協會轉載之企業新聞</span></li>
-    <li><a href="https://ictjournal.itri.org.tw/xcdoc/cont?xsmsid=0M236556470056558161&sid=0O359582385323326553">糖尿病視網膜病變AI輔助診斷與偵測技術</a> <span>工研院《電腦與通訊》</span></li>
-    <li><a href="https://appi.news/articles/ai-diabetic-retinopathy-screening-taiwan/">眼科AI篩檢準嗎？美國免醫師覆核，台灣未跟上</a> <span>APPI News 評論，2026-08</span></li>
-    <li><a href="https://thno.org/v15p3223.htm">AI 視網膜影像預測全身疾病綜述</a> <span>Theranostics 2025; 15(8): 3223–3233</span></li>
-    <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7343674/">Insights into Systemic Disease through Retinal Imaging-Based Oculomics</a> <span>PubMed Central</span></li>
-  </ol>
-  </div>
-  <div class="refgrp">
-  <div class="grp">全國政策與給付</div>
-  <ol class="refs" start="21">
-    <li><a href="https://www.ey.gov.tw/Page/5A8A0CB5B41DA11E/6bc8beff-6a2a-4542-bd0e-255ceeda76c8">三高防治888計畫</a> <span>行政院重要政策</span></li>
-    <li><a href="https://www.mohw.gov.tw/cp-6562-75239-1.html">推動「代謝症候群防治計畫」阻斷慢性病的發生</a> <span>衛生福利部新聞稿</span></li>
-    <li><a href="https://udn.com/news/story/7266/9411032">血糖飆213險釀巨嬰　36歲孕媽「連續監測」平安產女</a> <span>聯合報，2026-03-30（含 CGM 給付條件）</span></li>
-    <li><a href="https://health.tvbs.com.tw/medical/325359">糖尿病失明率高25倍！台大開發AI輔助診斷軟體</a> <span>TVBS 健康</span></li>
-    <li><a href="https://health.udn.com/health/story/5999/9588839">大家醫計畫　助民眾自我健康管理</a> <span>元氣網</span></li>
-    <li><a href="https://www.threads.com/@william_chingte">賴清德 Threads 帳號（深耕計畫貼文）</a> <span>2026-12</span></li>
-    <li><a href="https://n.yam.com/Article/20260329546515">健康台灣深耕計畫　彰化CKM精準防治網揭牌</a> <span>焦點時報，2026-03-29</span></li>
-  </ol>
-  </div>
-  </div>
-</section>
-
-<footer>資料來源為公開報導、官方與企業新聞稿，非醫療建議；數字以各單位最新公告為準。</footer>
-
-</main>
+  <footer>各頁內容整理自公開資料並附來源連結，僅供參考。</footer>
+</div>
 <script>
 /* 中文斷行：用瀏覽器內建的斷詞（Intl.Segmenter）在詞與詞之間加上換行點，搭配 body 的 word-break:keep-all，
    句子只會在詞語之間、標點或空格處換行；數字與單位、日期、短英文名稱不拆開。
    瀏覽器不支援斷詞時，只在標點與空格處換行。 */
 (function () {
-  var main = document.querySelector('main');
-  if (!main || !window.Intl || !Intl.Segmenter) return;
+  var root = document.body;
+  if (!root || !window.Intl || !Intl.Segmenter) return;
   var seg = new Intl.Segmenter('zh-Hant', {granularity: 'word'});
   var HAN = /[㐀-䶿一-鿿豈-﫿]/;
   var WORD = /[㐀-䶿一-鿿豈-﫿A-Za-z0-9]/;
@@ -453,7 +102,7 @@ footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font
   // 不拆開的片段：12 字內的「引號詞」、日期、年份區間、數字＋單位、短英文名稱
   var KEEP = /「[^」]{1,12}」|\d{4}-\d{1,2}(?:-\d{1,2})?|\d{4}\s*[到至]\s*\d{4}\s*年|\d{4}\s*年(?:\s*\d{1,2}\s*月(?:\s*\d{1,2}\s*日)?)?|\d{1,2}\s*月\s*\d{1,2}\s*日|(?:[第約近逾共每]\s*)?\d[\d,.]*\s*[%％]?\s*[㐀-鿿]|[A-Za-z][\w.]*(?:[ -][A-Za-z0-9][\w.]*)+/g;
   var GLUE = /防治網|照護網|照顧網|視網膜|衛生局|衛生所|大家醫|和美鎮|庚新診所/g;  // 斷詞字典不認得的詞，不在詞中換行
-  var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
     acceptNode: function (n) {
       return HAN.test(n.data) && !n.parentNode.closest('svg,style,script,.src,x-nb')
         ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
