@@ -10,12 +10,12 @@
 
 | 頁面 | 網址 | 整理日期 |
 |---|---|---|
-| 彰化 CKM 精準防治網重點圖解 | <https://kent6682.github.io/data-collection/> | 2026-12-11 |
+| 彰化 CKM 精準防治網 | <https://kent6682.github.io/data-collection/> | 2026-12-11 |
 
 ## 目錄結構
 
 ```
-index.html             彰化 CKM 精準防治網重點圖解（目前即首頁）
+index.html             彰化 CKM 精準防治網（目前即首頁）
 .nojekyll              讓 GitHub Pages 直接發布 HTML，不經 Jekyll 轉換
 ```
 
