@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>調研資料彙整</title>
+<meta name="description" content="市場、政策與技術調研的公開資料整理，每頁皆附來源連結。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* 首頁目錄：寬螢幕左欄介紹（固定）、右欄頁面清單，窄螢幕改為上下排列。配色沿用各頁的色票。 */
+:root{
+  --bg:#F1F5F7;--surface:#FFFFFF;--ink:#12303A;--muted:#557079;--line:#D3DDE2;
+  --accent:#0B7A82;--accent-soft:#DCEEF0;
+  --display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --pad-x:clamp(16px,4vw,64px);--pad-y:clamp(28px,4vw,56px)
+}
+@media (prefers-color-scheme:dark){:root{--bg:#0D1A1F;--surface:#15272E;--ink:#E3EEF1;--muted:#9DB4BC;--line:#2B424A;--accent:#4FC3CB;--accent-soft:#173A3F;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.75 var(--body)}
+h1,h2,h3,p{margin:0}
+.wrap{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;gap:clamp(28px,4vw,56px);padding:var(--pad-y) var(--pad-x)}
+.intro{display:flex;flex-direction:column;gap:12px}
+.kicker{font-size:.78rem;letter-spacing:.14em;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.3;text-wrap:balance}
+.lead{color:var(--muted);line-height:1.8}
+.list-head{padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.list-head h2{font-size:.9rem;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.item{display:flex;flex-direction:column;gap:10px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.item:hover{border-color:var(--accent);box-shadow:0 2px 14px rgba(11,122,130,.10)}
+.item:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.item time{font-size:.82rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cat{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.item h3{font-family:var(--display);font-size:1.25rem;line-height:1.45}
+.item p{font-size:.95rem;line-height:1.75}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chips span{font-size:.75rem;line-height:1.7;padding:0 .65em;border-radius:4px;background:var(--accent-soft)}
+.go{display:none;color:var(--accent);font-size:1.3rem;line-height:1;transition:transform .15s}
+.item:hover .go{transform:translateX(4px)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.82rem;line-height:1.7}
+@media (min-width:640px){
+  .item{display:grid;grid-template-columns:7.5em minmax(0,1fr) 28px;gap:20px;align-items:start;padding:22px 24px}
+  .item time{padding-top:.25em}
+  .go{display:block;align-self:center;justify-self:end}
+}
+@media (min-width:1024px){
+  .wrap{grid-template-columns:minmax(280px,1fr) minmax(0,2.6fr);grid-template-rows:1fr auto;column-gap:clamp(40px,5vw,96px)}
+  .intro{position:sticky;top:var(--pad-y);align-self:start}
+  footer{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <div class="kicker">DATA COLLECTION</div>
+    <h1>調研資料彙整</h1>
+    <p class="lead">市場、政策與技術調研的公開資料整理。每頁都附來源連結，數字以各單位最新公告為準。</p>
+  </header>
+
+  <main>
+    <div class="list-head"><h2>頁面清單</h2></div>
+    <ol class="list">
+      <!-- 新增頁面：複製下面整個 <li> 區塊，改日期、分類、標題、摘要、關鍵字與連結；新的放最上面 -->
+      <li>
+        <a class="item" href="changhua-ckm/">
+          <time datetime="2026-12-11">2026-12-11</time>
+          <div class="body">
+            <span class="cat">政策案例・醫療 AI</span>
+            <h3>彰化 CKM 精準防治網重點圖解</h3>
+            <p>彰化縣把 211 家基層診所與 30 家醫院串成防治網，用 AI 輔助判讀眼底影像、搭配連續血糖監測與 3R 主動追蹤，提早找出心腎代謝高風險民眾。頁內有計畫架構、照護流程、時間軸與數字出入對照，附 27 筆來源。</p>
+            <div class="chips"><span>健康台灣深耕計畫</span><span>AI 眼底判讀</span><span>連續血糖監測</span><span>基層醫療</span></div>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ol>
+  </main>
+
+  <footer>各頁內容整理自公開資料並附來源連結，僅供參考。</footer>
+</div>
+</body>
+</html>
